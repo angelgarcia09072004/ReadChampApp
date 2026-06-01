@@ -8,10 +8,9 @@ import {
   SafeAreaView,
   StatusBar,
   Platform,
-  FlatList,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { COLORS } from '../../theme';
 
 const Analytics = ({ route, navigation }) => {
@@ -22,7 +21,7 @@ const Analytics = ({ route, navigation }) => {
   // Process students in real-time to compute diagnostics
   const analyzedStudents = useMemo(() => {
     return students.map(student => {
-      // Gumagamit ng hash batay sa pangalan para sa consistent at dynamic na simulation data
+      // Uses character hash of name for consistent mock data matching
       const hash = student.name.charCodeAt(0) + student.name.length;
       
       const pronunciationAccuracy = Math.max(60, Math.min(98, 65 + (hash % 34))); // Range: 65% - 98%
@@ -201,10 +200,16 @@ const Analytics = ({ route, navigation }) => {
                 </TouchableOpacity>
               </View>
 
-              {/* Individual Student Diagnostics */}
+              {/* Individual Student Diagnostics (Clickable Cards) */}
               <Text style={styles.subHeading}>INDIVIDUAL DIAGNOSTICS</Text>
               {filteredStudents.map(student => (
-                <View key={student.id} style={[styles.studentCard, student.status === 'Needs Help' && styles.studentCardHelp]}>
+                <TouchableOpacity 
+                  key={student.id} 
+                  activeOpacity={0.8}
+                  // Clicking this card safely opens StudentDetail with exact metrics
+                  onPress={() => navigation.navigate('StudentDetail', { student })}
+                  style={[styles.studentCard, student.status === 'Needs Help' && styles.studentCardHelp]}
+                >
                   <View style={styles.studentInfoRow}>
                     <View>
                       <Text style={styles.studentName}>{student.name}</Text>
@@ -237,7 +242,7 @@ const Analytics = ({ route, navigation }) => {
                       </Text>
                     </View>
                   </View>
-                </View>
+                </TouchableOpacity>
               ))}
             </>
           )}
@@ -248,7 +253,6 @@ const Analytics = ({ route, navigation }) => {
   );
 };
 
-// ── STYLES ─────────────────────────────────────────────────────────
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
