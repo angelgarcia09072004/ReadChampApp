@@ -62,9 +62,6 @@ const WelcomeScreen = ({ navigation }) => {
             style={styles.signUpContainer} 
             onPress={() => navigation.navigate('RoleSelection')}
           >
-            <Text style={styles.footerText}>
-              Don't have an account? <Text style={styles.linkText}>SIGN UP</Text>
-            </Text>
           </TouchableOpacity>
         </View>
 

@@ -24,7 +24,11 @@
       }
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      "expo-build-properties",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-audio"
     ],
     "extra": {
       "router": {},

@@ -6,7 +6,6 @@ import { createStackNavigator } from '@react-navigation/stack';
 import WelcomeScreen from '../screens/auth/WelcomeScreen';
 import RoleSelectionScreen from '../screens/auth/RoleSelectionScreen';
 import LoginScreen from '../screens/auth/LoginScreen';
-import RegisterScreen from '../screens/auth/RegisterScreen';
 
 // --- DASHBOARD NAVIGATORS ---
 import MainTabs from './MainTabs';       
@@ -41,7 +40,6 @@ function AppNavigator() {
         <Stack.Screen name="Welcome" component={WelcomeScreen} />
         <Stack.Screen name="RoleSelection" component={RoleSelectionScreen} />
         <Stack.Screen name="Login" component={LoginScreen} />
-        <Stack.Screen name="Register" component={RegisterScreen} />
 
         {/* 2. STUDENT INTERFACE */}
         <Stack.Screen name="Tutorial" component={TutorialScreen} />
